@@ -12,39 +12,48 @@ provider:
     TABLE_NAME: ${sls:stage}-t_menu
 
 functions:
-  crear:
+  createItem:
     handler: createItem.lambda_handler
     events:
       - http:
-          path: /menu/{tenant_id}/crear
+          path: /menu/{tenant_id}/create
           method: post
           cors: true
           integration: lambda
 
-  listar:
+  listItems:
     handler: listItems.lambda_handler
     events:
       - http:
-          path: /menu/{tenant_id}/listar
+          path: /menu/{tenant_id}/all
           method: get
           cors: true
           integration: lambda
 
-  actualizar:
+  updateItem:
     handler: updateItem.lambda_handler
     events:
       - http:
-          path: /menu/{tenant_id}/actualizar
+          path: /menu/{tenant_id}/update/{item_id}
           method: put
           cors: true
           integration: lambda
 
-  desactivar:
+  deleteItem:
     handler: deleteItem.lambda_handler
     events:
       - http:
-          path: /menu/{tenant_id}/desactivar
+          path: /menu/{tenant_id}/delete
           method: post
+          cors: true
+          integration: lambda
+ 
+  getItem:
+    handler: getItem.lambda_handler
+    events:
+      - http:
+          path: /menu/{tenant_id}/item/{item_id}
+          method: get
           cors: true
           integration: lambda
 
