@@ -4,12 +4,12 @@ from time import time
 def lambda_handler(event, context):
     body = event["body"]
 
-    tenant_id = event["pathParameters"]["tenant_id"]
+    tenant_id = event["path"]["tenant_id"]
     item_id = body["item_id"]
     now = str(int(time()))
 
     dynamodb = boto3.resource("dynamodb")
-    table = dynamodb.Table("t_menu")
+    table = dynamodb.Table("dev-t_menu")
 
     update_expression = "SET isActive = :isActive, updatedAt = :updatedAt"
     expression_attribute_values = {
